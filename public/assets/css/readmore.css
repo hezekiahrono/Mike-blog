@@ -1,0 +1,36 @@
+.read-more-show{
+    cursor:pointer;
+    color: #ed8323;
+    display: inline-block; 
+    margin-top: 0px;
+    padding-top: 0px;
+    color:whitesmoke !important;
+     line-height: 0px;
+    
+  }
+  .read-more-hide{
+    cursor:pointer;
+    color: #ed8323;
+    display: inline-block; 
+    white-space: pre-line;
+    margin-top: 0px;
+    padding: 0px;
+    color:whitesmoke !important;
+     line-height: 0px;
+     
+  }
+
+  .hide_content{
+    display: none;
+  }
+  .substr{
+    display: inline-block; 
+    /* white-space: pre-line; */
+    
+     margin-top:0px;
+     padding: 0;
+     
+  }
+ 
+  
+ 

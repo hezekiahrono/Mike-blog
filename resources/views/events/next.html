@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Next/Previous Demo</title>
+    <style>
+        .content-item {
+            display: none; /* Hide all items by default */
+            border: 1px solid #ccc;
+            padding: 20px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .content-item.active {
+            display: block; /* Show the active item */
+        }
+        .controls {
+            text-align: center;
+            margin-top: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 0 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div id="content-container">
+        <div class="content-item">Item 1: This is the first content.</div>
+        <div class="content-item">Item 2: This is the second content.</div>
+        <div class="content-item">Item 3: This is the third content.</div>
+        <div class="content-item">Item 4: This is the fourth content.</div>
+    </div>
+
+    <div class="controls">
+        <button id="prevBtn">Previous</button>
+        <button id="nextBtn">Next</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const contentItems = document.querySelectorAll('.content-item');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    let currentIndex = 0;
+
+    // Function to update the displayed content
+    function updateContent() {
+        contentItems.forEach((item, index) => {
+            if (index === currentIndex) {
+                item.classList.add('active');
+            } else {
+                item.classList.remove('active');
+            }
+        });
+
+        // Disable/enable buttons based on current index
+        prevBtn.disabled = (currentIndex === 0);
+        nextBtn.disabled = (currentIndex === contentItems.length - 1);
+    }
+
+    // Event listener for the "Previous" button
+    prevBtn.addEventListener('click', () => {
+        if (currentIndex > 0) {
+            currentIndex--;
+            updateContent();
+        }
+    });
+
+    // Event listener for the "Next" button
+    nextBtn.addEventListener('click', () => {
+        if (currentIndex < contentItems.length - 1) {
+            currentIndex++;
+            updateContent();
+        }
+    });
+
+    // Initial content display
+    updateContent();
+});
+
+</scripT>
